@@ -1,144 +1,45 @@
-# Product Management System - Summary
+- **Enterprise Architecture**: Built using a robust Service-Repository-Controller pattern with advanced Dependency Injection.
+- **Advanced Authentication**: Secure Signup and Login flow featuring a Dual Token System (Access & Refresh JWTs).
+- **Role-Based Access Control (RBAC)**: Fine-grained authorization logic to protect sensitive endpoints.
+- **Production-Ready DB**: Managed via SQLModel and Alembic for type-safe database interactions and reliable migrations.
+- **Modern Validation**: Leverages Pydantic V2 for high-performance data schemas and environment-based configuration.
+- **Product Management**: Fully implemented CRUD operations with integrated permission checks.
+- **Scalable Design**: Stateless architecture optimized for high-concurrency environments.
 
-## ✅ What You Have
-
-### Backend (Industry Standard)
-- FastAPI framework
-- PostgreSQL database
-- SQLAlchemy ORM
-- Pydantic validation
-- Proper error handling
-- Logging system
-- Connection pooling
-- Clean folder structure
-- Type hints
-- CORS enabled
-- Health check endpoint
-
-### Frontend (Basic Structure Only)
-- HTML table
-- Add/Edit/Delete/Search products
-- Modal for editing
-- No CSS styling (structure only)
-- Vanilla JavaScript
-
-### Database
-- Products table with: id, name, description, price, quantity, created_at, updated_at
-
----
-
-## 🚀 Running the Application
-
-```bash
-cd /Users/75way-mac49/python_test
-source .venv/bin/activate
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
-
-**URLs:**
-- Frontend: http://localhost:8000/static/index.html
-- Swagger API: http://localhost:8000/docs
-- ReDoc API: http://localhost:8000/redoc
-- API Base: http://localhost:8000/api/products
-
----
-
-## 📤 Sharing Swagger Online
-
-### Easiest Way: ngrok
-
-```bash
-# Install
-brew install ngrok
-
-# Start server (one terminal)
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-
-# Expose (another terminal)
-ngrok http 8000
-
-# You get: https://xxxx.ngrok-free.app
-# Share: https://xxxx.ngrok-free.app/docs
-```
-
-### Best Way: Deploy to Cloud
-
-**Railway.app:**
-- Go to https://railway.app
-- Connect GitHub
-- Deploy
-- Get: https://your-app.up.railway.app/docs
-
-**Render.com:**
-- Go to https://render.com
-- Create Web Service
-- Deploy
-- Get: https://your-app.onrender.com/docs
-
-See `DEPLOYMENT_GUIDE.md` for detailed instructions.
-
----
-
-## 📁 Project Structure
-
-```
+```text
 app/
-├── main.py
-├── config/settings.py
-├── database/__init__.py
-├── models/__init__.py
-├── schemas/__init__.py
-├── crud/__init__.py
-└── routes/__init__.py
-
-static/
-└── index.html
-
-requirements.txt
-.env
+├── api/v1/            # API routing, controllers, and dependency injection
+├── core/              # Global security, settings, and constants
+├── db/                # Engine initialization and session management
+├── models/            # SQLModel table definitions (Database Schemas)
+├── repositories/      # Data access layer (CRUD operations)
+├── services/          # Business logic layer
+├── schemas/           # Pydantic models for request/response validation
+└── main.py            # Fastapi application entry point
 ```
 
----
-
-## 🔧 API Endpoints
-
-```
-GET    /api/products/          - List all products
-GET    /api/products/{id}      - Get single product
-POST   /api/products/          - Create product
-PUT    /api/products/{id}      - Update product
-DELETE /api/products/{id}      - Delete product
-GET    /health                 - Health check
-GET    /docs                   - Swagger UI
-GET    /redoc                  - ReDoc UI
+```env
+PROJECT_NAME="test"
+VERSION="1.0.0"
+API_V1_STR="/api/v1"
+DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
+SECRET_KEY="your-super-secret-key"
+ALGORITHM="HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+REFRESH_TOKEN_EXPIRE_MINUTES=10080
 ```
 
----
+```bash
+pip install -r requirements.txt
+```
 
-## ✨ Industry Standards Met
+```bash
+alembic upgrade head
+```
 
-- ✅ Proper exception handling
-- ✅ Database connection pooling
-- ✅ Type hints
-- ✅ Logging
-- ✅ Clean code structure
-- ✅ Transaction management
-- ✅ Request validation
-- ✅ Proper HTTP status codes
-- ✅ API documentation
-- ✅ Environment management
-- ✅ CORS security
-- ✅ Session management
+```bash
+uvicorn app.main:app --reload
+```
 
----
-
-## 📝 Next Steps
-
-1. Add authentication (JWT)
-2. Add rate limiting
-3. Add API versioning (/v1/, /v2/)
-4. Add unit tests
-5. Add database migrations
-6. Deploy to production
-7. Add monitoring/logging
-8. Add caching
+- **Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)

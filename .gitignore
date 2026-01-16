@@ -4,17 +4,25 @@ __pycache__/
 *$py.class
 *.so
 .Python
-env/
+
+# Virtual Environment
+.venv/
 venv/
+env/
 ENV/
+bin/
+include/
+lib/
+share/
+pyvenv.cfg
+
+# Distribution / packaging
 build/
 develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -23,28 +31,45 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual environments
-venv/
-.venv/
-env/
-.env
+# Database
+*.db
+*.sqlite3
 
-# IDE
+# Environment Variables
+# Keep .env out, keep .env.example in
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# IDEs
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
+*.sublime-project
+*.sublime-workspace
 
-# OS
+# OS Files
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
+ehthumbs.db
+Icon?
+
+# Logs
+*.log
+logs/
 
 # Testing
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Environment variables
-.env
-.env.local
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.cache

@@ -1,20 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-import os
-import logging
-from app.config import settings
-from app.routes import router
-from app.database import Base, engine
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-Base.metadata.create_all(bind=engine)
+from app.api.v1.api import api_router
+from app.core.config import settings
 
 app = FastAPI(
-    title=settings.APP_NAME,
-    version="1.0.0",
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
 
 app.add_middleware(
@@ -25,20 +17,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
-if os.path.exists(static_dir):
-    app.mount("/static", StaticFiles(directory=static_dir), name="static")
-
-app.include_router(router)
+app.include_router(api_router, prefix=settings.API_V1_STR)
 
 @app.get("/")
-def read_root():
-    return {"message": "Product Management API", "docs": "/docs"}
-
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+def root():
+    return {"message": "ok", "docs": "/docs"}
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
